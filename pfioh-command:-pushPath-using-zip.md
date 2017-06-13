@@ -41,12 +41,12 @@ The ``msg`` payload of the REST interaction with ``pfioh`` is:
 
 ## ``pushPath``
 
-### ``purl`` calling syntax
+### ``pfurl`` calling syntax
 
 Assuming satisfied preconditions, let's push a directory tree from the machine/host running ``purl`` to the remote machine:
 
 ```bash
-purl --verb POST --raw --http 172.17.0.2:5055/api/v1/cmd --msg \
+pfurl --verb POST --raw --http 172.17.0.2:5055/api/v1/cmd --msg \
 '{  "action": "pushPath",
     "meta": {
         "remote": {
@@ -68,16 +68,16 @@ purl --verb POST --raw --http 172.17.0.2:5055/api/v1/cmd --msg \
 }' --quiet --jsonpprintindent 4  
 ```
 
-#### Using the dockerized version of `purl`
+#### Using the dockerized version of `pfurl`
 
-To use the dockerized version of `purl`, and assuming a `pman` on the given IP:
+To use the dockerized version of `pfurl`, and assuming a `pfioh` on the given IP:
 
 ##### Using the source repo 
 
 If you have [cloned](https://github.com/FNNDSC/pman/wiki/clone) the source repo, you can ``cd`` to the root directory and execute the docker helper scripts in the ``docker-bin`` directory.
 
 ```bash
-docker-bin/purl --verb POST --raw --http 172.17.0.2:5055/api/v1/cmd --msg \
+docker-bin/pfurl --verb POST --raw --http 172.17.0.2:5055/api/v1/cmd --msg \
 '{  "action": "pushPath",
     "meta": {
         "remote": {
@@ -104,7 +104,7 @@ docker-bin/purl --verb POST --raw --http 172.17.0.2:5055/api/v1/cmd --msg \
 The helper script just creates a ``docker run`` command line string. You can run this string directly without using the helper script and directly calling the ``docker`` app:
 
 ```bash
-docker run --name pman -v /home:/Users --rm -ti fnndsc/pman purl --verb POST --raw --http 172.17.0.2:5055/api/v1/cmd --msg \
+docker run --name pfurl -v /home:/Users --rm -ti fnndsc/pfurl --verb POST --raw --http 172.17.0.2:5055/api/v1/cmd --msg \
 '{  "action": "pushPath",
     "meta": {
         "remote": {
@@ -202,10 +202,10 @@ The above call returns the JSON string:
 
 ## `oneShot`
 
-If `--oneShot` is passed to `purl`, then a server control message is transmitted after the file IO event that effectively shuts down the remote server:
+If `--oneShot` is passed to `pfurl`, then a server control message is transmitted after the file IO event that effectively shuts down the remote server:
 
 ```bash
-purl --verb POST --http 172.17.0.2:5055/api/v1/cmd/ --oneShot --msg \
+pfurl --verb POST --http 172.17.0.2:5055/api/v1/cmd/ --oneShot --msg \
 ```
 
 
