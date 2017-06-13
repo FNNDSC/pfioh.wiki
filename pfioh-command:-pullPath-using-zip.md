@@ -7,7 +7,7 @@ This page describes the ``pullPath`` command to ``pfioh``. It is used to ``pull`
 ## Preconditions
 
 * This page assumes that ``pfioh`` is listening on: ``172.17.0.2:5055``.
-* Make sure that ``pfioh`` has been started (see [here](https://github.com/FNNDSC/pman/wiki/pfioh-startup) for more info):
+* Make sure that ``pfioh`` has been started (see [here](https://github.com/FNNDSC/pfioh/wiki/pfioh-startup) for more info):
 
 ```bash
 pfioh --forever
@@ -71,11 +71,11 @@ purl --verb POST --raw --http 172.17.0.2:5055/api/v1/cmd --msg \
 
 #### Using the dockerized version of `purl`
 
-To use the dockerized version of `purl`, and assuming a `pman` on the given IP:
+To use the dockerized version of `purl`, and assuming a `pfioh` on the given IP:
 
 ##### Using the source repo 
 
-If you have [cloned](https://github.com/FNNDSC/pman/wiki/clone) the source repo, you can ``cd`` to the root directory and execute the docker helper scripts in the ``docker-bin`` directory.
+If you have [cloned](https://github.com/FNNDSC/pfioh/wiki/clone) the source repo, you can ``cd`` to the root directory and execute the docker helper scripts in the ``docker-bin`` directory.
 
 ```bash
 docker-bin/purl --verb POST --raw --http 172.17.0.2:5055/api/v1/cmd --msg \
@@ -105,7 +105,7 @@ docker-bin/purl --verb POST --raw --http 172.17.0.2:5055/api/v1/cmd --msg \
 The helper script just creates a ``docker run`` command line string. You can run this string directly without using the helper script and directly calling the ``docker`` app:
 
 ```bash
-docker run --name pman -v /home:/Users --rm -ti fnndsc/pman purl --verb POST --raw --http 172.17.0.2:5055/api/v1/cmd --msg \
+docker run --name pfioh -v /home:/Users --rm -ti fnndsc/pfioh purl --verb POST --raw --http 172.17.0.2:5055/api/v1/cmd --msg \
 '{  "action": "pullPath",
     "meta": {
         "remote": {

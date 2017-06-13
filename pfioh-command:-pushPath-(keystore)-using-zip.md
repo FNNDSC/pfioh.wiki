@@ -9,7 +9,7 @@ Using a `keystore` mechanism means that the client does not need any specific kn
 ## Preconditions
 
 * This page assumes that ``pfioh`` is listening on: ``172.17.0.2:5055``.
-* Make sure that ``pfioh`` has been started (see [here](https://github.com/FNNDSC/pman/wiki/pfioh-startup) for more info):
+* Make sure that ``pfioh`` has been started (see [here](https://github.com/FNNDSC/pfioh/wiki/pfioh-startup) for more info):
 
 ```bash
 pfioh --forever --httpResponse --storeBase /tmp
@@ -89,7 +89,7 @@ To use the dockerized version of `pfurl`, and assuming a `pfioh` on the given IP
 
 ##### Using the source repo 
 
-If you have [cloned](https://github.com/FNNDSC/pman/wiki/clone) the source repo, you can ``cd`` to the root directory and execute the docker helper scripts in the ``docker-bin`` directory.
+If you have [cloned](https://github.com/FNNDSC/pfioh/wiki/clone) the source repo, you can ``cd`` to the root directory and execute the docker helper scripts in the ``docker-bin`` directory.
 
 ```bash
 docker-bin/pfurl --verb POST --raw --http 172.17.0.2:5055/api/v1/cmd --msg \

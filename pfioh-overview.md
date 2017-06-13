@@ -6,11 +6,11 @@
 
 ## Installation / setup
 
-See the main page [here](https://github.com/FNNDSC/pman).
+See the main page [here](https://github.com/FNNDSC/pfioh).
 
 ## Startup
 
-See the startup docs [here](https://github.com/FNNDSC/pman/wiki/pfioh-startup).
+See the startup docs [here](https://github.com/FNNDSC/pfioh/wiki/pfioh-startup).
 
 ## Flags
 
@@ -37,6 +37,6 @@ See the startup docs [here](https://github.com/FNNDSC/pman/wiki/pfioh-startup).
 
 ## Transfer modes
 
-`pfioh` is typically used to transfer files (and directories) from one host to another. This payload is zipped and unzipped as necessary. Other than zip type transfer, `pman` also allows for `copy` and `symlink` type transfers (only useful in a NFS type filesystem).
+`pfioh` is typically used to transfer files (and directories) from one host to another. This payload is zipped and unzipped as necessary. Other than zip type transfer, `pfioh` also allows for `copy` and `symlink` type transfers (only useful in a NFS type filesystem).
 
 _--30--_
