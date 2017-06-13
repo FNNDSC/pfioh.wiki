@@ -30,14 +30,13 @@ First, the client needs to send a string of text that the service will associate
 ```
 Here, the string `jid-1234` is the key text.
 
-
-The ``msg`` payload of the REST interaction with ``pfioh`` is:
+Once set, the client uses `{"key": "jid-1234"}` to refer to this location in the remote filesystem space:
 
 ```json
 {  "action": "pushPath",
     "meta": {
         "remote": {
-            "path":         "/tmp"
+            "key":         "jid-1234"
         },
         "local": {
             "path":         "/usr/sbin"
