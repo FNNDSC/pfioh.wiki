@@ -13,7 +13,7 @@ The ``pfioh`` service can be started either "on the metal" (i.e. assuming a loca
 To start the ``pfioh`` service assuming a local installation, run
 
 ```bash
-pfioh --forever
+pfioh --forever --httpResponse
 ```
 
 ### From a docker container
@@ -21,25 +21,25 @@ pfioh --forever
 First, make sure that the latest version of the container is accessible;
 
 ```bash
-docker pull fnndsc/pman
+docker pull fnndsc/pfioh
 ```
 
 Then, if you are using a source repo, run the shadow helper script (with the same args) from the `docker-bin` dir -- note that this directory is in the repository source code. **To use this command you must have cloned the repository and be in the base directory**:
 
 ```bash
-git clone https://github.com/FNNDSC/pman.git
+git clone https://github.com/FNNDSC/pfioh.git
 ```
 
 and then
 
 ```bash
-cd pman
+cd pfioh
 ```
 
 followed by
 
 ```bash
-docker-bin/pfioh --forever --httpResponse
+docker-bin/pfioh --forever --httpResponse --storeBase /tmp
 ```
 
 If you don't have the source repository, you can simply run this:
