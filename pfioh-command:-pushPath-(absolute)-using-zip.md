@@ -2,7 +2,7 @@
 
 ## Abstract
 
-This page describes the ``pushPath`` command to ``pfioh``. It is used to ``push`` a directory tree to a remote server. In this example, the tree is zipped up at the source, and then unzipped on the remote server.
+This page describes the ``pushPath`` command to ``pfioh``. It is used to ``push`` a directory tree to a remote server. In this example, the tree is zipped up at the source, and then unzipped to a specific location on the remote server. For an example of using the `keystore` mechanism, see [here](https://github.com/FNNDSC/pman/wiki/pfioh-startup)
 
 ## Preconditions
 
