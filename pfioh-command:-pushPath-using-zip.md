@@ -10,7 +10,7 @@ This page describes the ``pushPath`` command to ``pfioh``. It is used to ``push`
 * Make sure that ``pfioh`` has been started (see [here](https://github.com/FNNDSC/pman/wiki/pfioh-startup) for more info):
 
 ```bash
-pfioh --forever
+pfioh --forever --httpResponse --storeBase /tmp
 ```
 
 ## ``msg`` summary ##
