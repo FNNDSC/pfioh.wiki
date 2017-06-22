@@ -13,7 +13,7 @@ The ``pfioh`` service can be started either "on the metal" (i.e. assuming a loca
 To start the ``pfioh`` service assuming a local installation, run
 
 ```bash
-pfioh --forever --httpResponse
+pfioh --forever --httpResponse --storeBase=/tmp --createDirsAsNeeded
 ```
 
 ### From a docker container
