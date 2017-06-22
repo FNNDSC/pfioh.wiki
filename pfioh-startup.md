@@ -39,13 +39,13 @@ cd pfioh
 followed by
 
 ```bash
-docker-bin/pfioh --forever --httpResponse --storeBase /tmp
+docker-bin/pfioh --forever --httpResponse --storeBase=/tmp --createDirsAsNeeded
 ```
 
 If you don't have the source repository, you can simply run this:
 
 ```bash
-docker run --name pman -v /someDir:/store --rm -ti fnndsc/pman pfioh --forever --httpResponse --storeBase /store
+docker run --name pfioh -v /someDir:/store --rm -ti fnndsc/pfioh --forever --httpResponse --storeBase=/store --createDirsAsNeeded
 ```
 
 The host directory `/someDir` is mounted to `/store` in the container, which is also the base storage directory of the process.
