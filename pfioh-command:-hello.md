@@ -33,7 +33,7 @@ The ``msg`` payload of the REST interaction with ``pman`` is:
 Assuming satisfied preconditions, let's say ``hello`` to ``pfioh``. It will echo back some facts about the machine on which is it running.
 
 ```bash
-pfurl --verb POST --raw --http 172.17.0.2:5010/api/v1/cmd --httpResponseBodyParse --jsonwrapper 'payload' --msg \
+pfurl --verb POST --raw --http 172.17.0.2:5055/api/v1/cmd --httpResponseBodyParse --jsonwrapper 'payload' --msg \
  '{  "action": "hello",
          "meta": {
                  "askAbout":     "sysinfo",
