@@ -24,7 +24,8 @@ The ``msg`` payload of the REST interaction with ``pfioh`` is:
             "path":         "/usr/sbin"
         },
         "local": {
-            "path":         "/tmp"
+            "path":         "/tmp",
+            "createDir":    true
         },
         "transport": {
             "mechanism":    "compress",
