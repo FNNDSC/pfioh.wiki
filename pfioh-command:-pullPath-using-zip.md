@@ -60,7 +60,8 @@ pfurl --verb POST --raw --http ${HOST_IP}:5055/api/v1/cmd --msg \
             "path":         "/usr/sbin"
         },
         "local": {
-            "path":         "/tmp"
+            "path":         "/tmp/sbin"
+            "createDir":    true
         },
         "transport": {
             "mechanism":    "compress",
