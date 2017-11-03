@@ -6,7 +6,12 @@ This page describes the ``pullPath`` command to ``pfioh``. It is used to ``pull`
 
 ## Preconditions
 
-* This page assumes that ``pfioh`` is listening on: ``172.17.0.2:5055``.
+* A <tt>HOST_IP</tt> environment variable that denotes the IP of the host housing the service. In Linux, you can do:
+
+```bash
+export HOST_IP=$(ip route | grep -v docker | awk '{if(NF==11) print $9}')
+```
+
 * Make sure that ``pfioh`` has been started (see [here](https://github.com/FNNDSC/pfioh/wiki/pfioh-startup) for more info):
 
 ```bash
@@ -48,7 +53,7 @@ The ``msg`` payload of the REST interaction with ``pfioh`` is:
 Assuming satisfied preconditions, let's pull a directory tree from the remote machine/host to the remote local machine:
 
 ```bash
-pfurl --verb POST --raw --http 172.17.0.2:5055/api/v1/cmd --msg \
+pfurl --verb POST --raw --http ${HOST_IP}:5055/api/v1/cmd --msg \
 '{  "action": "pullPath",
     "meta": {
         "remote": {
