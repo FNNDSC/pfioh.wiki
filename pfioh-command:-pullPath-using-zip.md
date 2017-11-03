@@ -10,7 +10,7 @@ This page describes the ``pullPath`` command to ``pfioh``. It is used to ``pull`
 * Make sure that ``pfioh`` has been started (see [here](https://github.com/FNNDSC/pfioh/wiki/pfioh-startup) for more info):
 
 ```bash
-pfioh --forever
+pfioh --forever --httpResponse --storeBase=/tmp --createDirsAsNeeded
 ```
 
 ## ``msg`` summary ##
