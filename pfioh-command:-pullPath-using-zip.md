@@ -53,7 +53,7 @@ The ``msg`` payload of the REST interaction with ``pfioh`` is:
 Assuming satisfied preconditions, let's pull a directory tree from the remote machine/host to the remote local machine:
 
 ```bash
-pfurl --verb POST --raw --http ${HOST_IP}:5055/api/v1/cmd --msg \
+pfurl --verb POST --raw --httpResponse --http ${HOST_IP}:5055/api/v1/cmd --msg \
 '{  "action": "pullPath",
     "meta": {
         "remote": {
