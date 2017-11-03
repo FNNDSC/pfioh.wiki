@@ -76,66 +76,6 @@ pfurl --verb POST --raw --httpResponse --http ${HOST_IP}:5055/api/v1/cmd --msg \
 }' --quiet --jsonpprintindent 4  
 ```
 
-#### Using the dockerized version of `purl`
-
-To use the dockerized version of `pfurl`, and assuming a `pfioh` on the given IP:
-
-##### Using the source repo 
-
-If you have [cloned](https://github.com/FNNDSC/pfioh/wiki/clone) the source repo, you can ``cd`` to the root directory and execute the docker helper scripts in the ``docker-bin`` directory.
-
-```bash
-docker-bin/pfurl --verb POST --raw --http 172.17.0.2:5055/api/v1/cmd --msg \
-'{  "action": "pullPath",
-    "meta": {
-        "remote": {
-            "path":         "/usr/sbin"
-        },
-        "local": {
-            "path":         "/tmp"
-        },
-        "transport": {
-            "mechanism":    "compress",
-            "compress": {
-                "encoding": "base64",
-                "archive":  "zip",
-                "unpack":   true,
-                "cleanup":  true
-            }
-        }
-    }
-}' --quiet --jsonpprintindent 4  
-```
-
-##### Calling `docker` directly
-
-The helper script just creates a ``docker run`` command line string. You can run this string directly without using the helper script and directly calling the ``docker`` app:
-
-```bash
-docker run --name pfurl -v /home:/Users --rm -ti fnndsc/pfurl --verb POST --raw --http 172.17.0.2:5055/api/v1/cmd --msg \
-'{  "action": "pullPath",
-    "meta": {
-        "remote": {
-            "path":         "/usr/sbin"
-        },
-        "local": {
-            "path":         "/tmp"
-        },
-        "transport": {
-            "mechanism":    "compress",
-            "compress": {
-                "encoding": "base64",
-                "archive":  "zip",
-                "unpack":   true,
-                "cleanup":  true
-            }
-        }
-    }
-}' --quiet --jsonpprintindent 4  
-```
-
-This will pull the remote ``/usr/sbin`` directory to the local machine's ``/tmp`` directory. Note that the ``zip`` compression will not preserve file mode bits (executable files need to have their execute bit explicitly set again).
-
 ## return payload
 
 The above call returns the JSON string:
