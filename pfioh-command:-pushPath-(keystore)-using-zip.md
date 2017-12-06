@@ -65,7 +65,7 @@ pfurl --verb POST --raw --http 172.17.0.2:5055/api/v1/cmd --msg \
 '{  "action": "pushPath",
     "meta": {
         "remote": {
-            "path":         "/tmp"
+            "key":         "jid-1234"
         },
         "local": {
             "path":         "/usr/sbin"
@@ -96,7 +96,7 @@ docker-bin/pfurl --verb POST --raw --http 172.17.0.2:5055/api/v1/cmd --msg \
 '{  "action": "pushPath",
     "meta": {
         "remote": {
-            "path":         "/tmp"
+            "key":         "jid-1234"
         },
         "local": {
             "path":         "/usr/sbin"
@@ -123,7 +123,7 @@ docker run --name pfurl -v /home:/Users --rm -ti fnndsc/pfurl --verb POST --raw 
 '{  "action": "pushPath",
     "meta": {
         "remote": {
-            "path":         "/tmp"
+            "key":         "jid-1234"
         },
         "local": {
             "path":         "/usr/sbin"
