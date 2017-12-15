@@ -46,7 +46,7 @@ The ``msg`` payload of the REST interaction with ``pfioh`` is:
 Assuming satisfied preconditions, let's push a directory tree from the machine/host running ``purl`` to the remote machine:
 
 ```bash
-pfurl --verb POST --raw --http 172.17.0.2:5055/api/v1/cmd --msg \
+pfurl --verb POST --httpResponseBodyParse --raw --http 172.17.0.2:5055/api/v1/cmd --msg \
 '{  "action": "pushPath",
     "meta": {
         "remote": {
@@ -77,7 +77,7 @@ To use the dockerized version of `pfurl`, and assuming a `pfioh` on the given IP
 If you have [cloned](https://github.com/FNNDSC/pfioh/wiki/clone) the source repo, you can ``cd`` to the root directory and execute the docker helper scripts in the ``docker-bin`` directory.
 
 ```bash
-docker-bin/pfurl --verb POST --raw --http 172.17.0.2:5055/api/v1/cmd --msg \
+docker-bin/pfurl --verb POST --httpResponseBodyParse --raw --http 172.17.0.2:5055/api/v1/cmd --msg \
 '{  "action": "pushPath",
     "meta": {
         "remote": {
@@ -104,7 +104,7 @@ docker-bin/pfurl --verb POST --raw --http 172.17.0.2:5055/api/v1/cmd --msg \
 The helper script just creates a ``docker run`` command line string. You can run this string directly without using the helper script and directly calling the ``docker`` app:
 
 ```bash
-docker run --name pfurl -v /home:/Users --rm -ti fnndsc/pfurl --verb POST --raw --http 172.17.0.2:5055/api/v1/cmd --msg \
+docker run --name pfurl -v /home:/Users --rm -ti fnndsc/pfurl --verb POST --httpResponseBodyParse --raw --http 172.17.0.2:5055/api/v1/cmd --msg \
 '{  "action": "pushPath",
     "meta": {
         "remote": {
