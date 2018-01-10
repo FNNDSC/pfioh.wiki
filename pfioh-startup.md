@@ -10,6 +10,10 @@ The ``pfioh`` service can be started either "on the metal" (i.e. assuming a loca
 
 ### Local installation "on the metal"
 
+Recommended for: <>?
+
+Local installation means it does not run as a service / daemon. As soon as you close the terminal the service stops.
+
 To start the ``pfioh`` service assuming a local installation, run
 
 ```bash
