@@ -29,7 +29,6 @@ The ``msg`` payload of the REST interaction with ``pfioh`` is:
         "transport": {
             "mechanism":    "compress",
             "compress": {
-                "encoding": "base64",
                 "archive":  "zip",
                 "unpack":   true,
                 "cleanup":  true
@@ -58,7 +57,6 @@ pfurl --verb POST --httpResponseBodyParse --raw --http 172.17.0.2:5055/api/v1/cm
         "transport": {
             "mechanism":    "compress",
             "compress": {
-                "encoding": "base64",
                 "archive":  "zip",
                 "unpack":   true,
                 "cleanup":  true
@@ -89,7 +87,6 @@ docker-bin/pfurl --verb POST --httpResponseBodyParse --raw --http 172.17.0.2:505
         "transport": {
             "mechanism":    "compress",
             "compress": {
-                "encoding": "base64",
                 "archive":  "zip",
                 "unpack":   true,
                 "cleanup":  true
@@ -116,7 +113,6 @@ docker run --name pfurl -v /home:/Users --rm -ti fnndsc/pfurl --verb POST --http
         "transport": {
             "mechanism":    "compress",
             "compress": {
-                "encoding": "base64",
                 "archive":  "zip",
                 "unpack":   true,
                 "cleanup":  true
@@ -160,11 +156,6 @@ The above call returns the JSON string:
         "compress": {
             "msg": "push OK.",
             "local": {
-                "encoding": {
-                    "msg": "Encode successful",
-                    "fileProcessed": "a20eebf8-9788-456b-8ea9-d33b842ca60e.zip.b64",
-                    "status": true
-                },
                 "zip": {
                     "fileProcessed": "a20eebf8-9788-456b-8ea9-d33b842ca60e.zip",
                     "filesize": "1,028,644",

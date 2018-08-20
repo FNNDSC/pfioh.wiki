@@ -35,7 +35,6 @@ The ``msg`` payload of the REST interaction with ``pfioh`` is:
         "transport": {
             "mechanism":    "compress",
             "compress": {
-                "encoding": "base64",
                 "archive":  "zip",
                 "unpack":   true,
                 "cleanup":  true
@@ -66,7 +65,6 @@ pfurl --verb POST --raw --httpResponseBodyParse --http ${HOST_IP}:5055/api/v1/cm
         "transport": {
             "mechanism":    "compress",
             "compress": {
-                "encoding": "base64",
                 "archive":  "zip",
                 "unpack":   true,
                 "cleanup":  true
