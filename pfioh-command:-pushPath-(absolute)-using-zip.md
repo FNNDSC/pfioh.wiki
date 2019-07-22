@@ -6,7 +6,13 @@ This page describes the ``pushPath`` command to ``pfioh``. It is used to ``push`
 
 ## Preconditions
 
-* This page assumes that ``pfioh`` is listening on: ``172.17.0.2:5055``.
+* This page assumes that ``pfioh`` is listening on: ``${HOST_IP}:5055``.
+
+```
+export HOST_IP=$(ip route | grep -v docker | awk '{if(NF==11) print $9}') | head -n 1
+```
+
+
 * Make sure that ``pfioh`` has been started (see [here](https://github.com/FNNDSC/pfioh/wiki/pfioh-startup) for more info):
 
 ```bash
@@ -46,7 +52,7 @@ Assuming satisfied preconditions, let's push a directory tree from the machine/h
 
 ```bash
 pfurl --verb POST --httpResponseBodyParse \
-      --raw --http 172.17.0.2:5055/api/v1/cmd \
+      --raw --http ${HOST_IP}:5055/api/v1/cmd \
       --msg \
 '{  "action": "pushPath",
     "meta": {
