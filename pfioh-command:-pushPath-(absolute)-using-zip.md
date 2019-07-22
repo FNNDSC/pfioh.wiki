@@ -11,7 +11,7 @@ This page describes the ``pushPath`` command to ``pfioh``. It is used to ``push`
 ```
 export HOST_IP=$(ip route |\
                  grep -v docker |\
-                 awk '{if(NF==11) print $9}') | awk '{print $1}'
+                 awk '{if(NF==11) print $9}')
 ```
 
 
