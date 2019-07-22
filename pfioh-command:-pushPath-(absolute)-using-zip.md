@@ -9,7 +9,9 @@ This page describes the ``pushPath`` command to ``pfioh``. It is used to ``push`
 * This page assumes that ``pfioh`` is listening on: ``${HOST_IP}:5055``.
 
 ```
-export HOST_IP=$(ip route | grep -v docker | awk '{if(NF==11) print $9}') | head -n 1
+export HOST_IP=$(ip route |\
+                 grep -v docker |\
+                 awk '{if(NF==11) print $9}') | head -n 1
 ```
 
 
