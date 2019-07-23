@@ -51,39 +51,6 @@ pfurl --verb POST --raw --http ${HOST_IP}:5055/api/v1/cmd \
  }' --quiet --jsonpprintindent 4 
 ```
 
-#### Using the dockerized version of `pfurl`
-
-To use the dockerized version of `purl`, and assuming a `pman` on the given IP:
-
-##### Using the source repo 
-
-If you have [cloned](https://github.com/FNNDSC/pfurl/wiki/clone) the source repo, you can ``cd`` to the root directory and execute the docker helper scripts in the ``docker-bin`` directory.
-
-```bash
-docker-bin/pfurl --verb POST --raw --http 172.17.0.2:5010/api/v1/cmd --httpResponseBodyParse --jsonwrapper 'payload' --msg \
- '{  "action": "hello",
-         "meta": {
-                 "askAbout":     "sysinfo",
-                 "echoBack":     "Hi there!"
-         }
- }' --quiet --jsonpprintindent 4 
-```
-
-##### calling `docker` directly
-
-```bash
-docker run --name pfioh -v /home:/Users --rm -ti fnndsc/pfurl --verb POST \ 
-           --raw --http 172.17.0.2:5010/api/v1/cmd \ 
-           --httpResponseBodyParse --jsonwrapper 'payload' \ 
-           --msg \
- '{  "action": "hello",
-         "meta": {
-                 "askAbout":     "sysinfo",
-                 "echoBack":     "Hi there!"
-         }
- }' --quiet --jsonpprintindent 4 
-```
-
 # return payload
 
 The returned JSON string from the call:
