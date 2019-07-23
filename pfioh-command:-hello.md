@@ -6,7 +6,14 @@ This page describes the ``hello`` command to ``pfioh``. It is used to simply tes
 
 ## Preconditions
 
-* This page assumes that ``pfioh`` is listening on: ``172.17.0.2:5055``.
+* This page assumes that ``pfioh`` is listening on: ``${HOST_IP}:5055`` where
+
+```
+export HOST_IP=$(ip route |\
+                 grep -v docker |\
+                 awk '{if(NF==11) print $9}') | awk '{print $1}'
+```
+
 * Make sure that ``pfioh`` has been started (see [here](https://github.com/FNNDSC/pfioh/wiki/pfioh-startup) for more info):
 
 ```bash
@@ -33,7 +40,9 @@ The ``msg`` payload of the REST interaction with ``pman`` is:
 Assuming satisfied preconditions, let's say ``hello`` to ``pfioh``. It will echo back some facts about the machine on which is it running.
 
 ```bash
-pfurl --verb POST --raw --http 172.17.0.2:5055/api/v1/cmd --httpResponseBodyParse --jsonwrapper 'payload' --msg \
+pfurl --verb POST --raw --http ${HOST_IP}:5055/api/v1/cmd \
+      --httpResponseBodyParse --jsonwrapper 'payload' \
+      --msg \
  '{  "action": "hello",
          "meta": {
                  "askAbout":     "sysinfo",
