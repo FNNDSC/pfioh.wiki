@@ -142,7 +142,7 @@ The above call returns the JSON string:
 If `--oneShot` is passed to `purl`, then a server control message is transmitted after the file IO event that effectively shuts down the remote server:
 
 ```bash
-pfurl --verb POST --http 172.17.0.2:5055/api/v1/cmd/ --oneShot --msg \
+pfurl --verb POST --http ${HOST_IP}:5055/api/v1/cmd/ --oneShot --msg \
 ```
 
 
