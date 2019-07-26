@@ -80,38 +80,16 @@ pfurl --verb POST --httpResponseBodyParse \
 
 To use the dockerized version of `pfurl`, and assuming a `pfioh` on the given IP:
 
-##### Using the source repo 
-
-If you have [cloned](https://github.com/FNNDSC/pfioh/wiki/clone) the source repo, you can ``cd`` to the root directory and execute the docker helper scripts in the ``docker-bin`` directory.
-
-```bash
-docker-bin/pfurl --verb POST --httpResponseBodyParse --raw --http 172.17.0.2:5055/api/v1/cmd --msg \
-'{  "action": "pushPath",
-    "meta": {
-        "remote": {
-            "path":         "/tmp"
-        },
-        "local": {
-            "path":         "/usr/sbin"
-        },
-        "transport": {
-            "mechanism":    "compress",
-            "compress": {
-                "archive":  "zip",
-                "unpack":   true,
-                "cleanup":  true
-            }
-        }
-    }
-}' --quiet --jsonpprintindent 4  
-```
-
 ##### Calling `docker` directly
 
 The helper script just creates a ``docker run`` command line string. You can run this string directly without using the helper script and directly calling the ``docker`` app:
 
 ```bash
-docker run --name pfurl -v /home:/Users --rm -ti fnndsc/pfurl --verb POST --httpResponseBodyParse --raw --http 172.17.0.2:5055/api/v1/cmd --msg \
+docker run --name pfurl -v /home:/Users \
+           --rm -ti fnndsc/pfurl --verb POST \
+           --httpResponseBodyParse --raw \
+           --http ${HOST_IP}:5055/api/v1/cmd \
+           --msg \
 '{  "action": "pushPath",
     "meta": {
         "remote": {
@@ -203,12 +181,11 @@ The above call returns the JSON string:
 
 ## `oneShot`
 
-If `--oneShot` is passed to `pfurl`, then a server control message is transmitted after the file IO event that effectively shuts down the remote server:
+If `--oneShot` is passed to `pfurl`, then a server control message is transmitted after the file IO event that effectively shuts down the remote server after processing the JSON directive:
 
 ```bash
-pfurl --verb POST --http 172.17.0.2:5055/api/v1/cmd/ --oneShot --msg \
+pfurl --verb POST --http ${HOST_IP}:5055/api/v1/cmd/ --oneShot --msg \
 ```
-
 
 
 --30--
