@@ -29,7 +29,7 @@ The ``msg`` payload of the REST interaction with ``pfioh`` is:
 {  "action": "pushPath",
     "meta": {
         "remote": {
-            "path":         "/tmp"
+            "path":         "/tmp/sbin"
         },
         "local": {
             "path":         "/usr/sbin"
@@ -59,7 +59,7 @@ pfurl --verb POST --httpResponseBodyParse \
 '{  "action": "pushPath",
     "meta": {
         "remote": {
-            "path":         "/tmp"
+            "path":         "/tmp/sbin"
         },
         "local": {
             "path":         "/usr/sbin"
@@ -93,7 +93,7 @@ docker run --name pfurl -v /home:/Users \
 '{  "action": "pushPath",
     "meta": {
         "remote": {
-            "path":         "/tmp"
+            "path":         "/tmp/sbin"
         },
         "local": {
             "path":         "/usr/sbin"
